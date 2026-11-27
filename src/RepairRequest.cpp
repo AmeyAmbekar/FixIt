@@ -73,6 +73,11 @@ string RepairRequest::getStatus() const
     return status;
 }
 
+string RepairRequest::getTechnicianId() const
+{
+    return technicianId;
+}
+
 
 // ============================================
 // SETTER FUNCTIONS
@@ -86,6 +91,16 @@ void RepairRequest::setStatus(string newStatus)
 void RepairRequest::setTechnicianId(string id)
 {
     technicianId = id;
+}
+
+void RepairRequest::setCustomerName(string name)
+{
+    customerName = name;
+}
+
+void RepairRequest::setPhone(string phone)
+{
+    this->phone = phone;
 }
 
 

@@ -17,6 +17,8 @@ public:
     void addToHistory(Repair* repair);
 
     void showHistory();
+
+    const vector<Repair*>& getHistory() const;
 };
 
 #endif

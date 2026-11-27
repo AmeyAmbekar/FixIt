@@ -319,3 +319,126 @@ void RequestManager::generateRequestBill()
 
     cout << "\nRequest not found.\n";
 }
+
+const vector<RepairRequest>& RequestManager::getAll() const
+{
+    return requests;
+}
+
+vector<RepairRequest> RequestManager::getByPhone(const string& phone) const
+{
+    vector<RepairRequest> matches;
+
+    for (const auto& request : requests)
+    {
+        if (request.getPhone() == phone)
+            matches.push_back(request);
+    }
+
+    return matches;
+}
+
+const RepairRequest* RequestManager::findById(const string& id) const
+{
+    for (const auto& request : requests)
+    {
+        if (request.getRequestId() == id)
+            return &request;
+    }
+
+    return nullptr;
+}
+
+bool RequestManager::submitRequest(
+    const string& name, const string& phone,
+    const string& category, const string& problem,
+    const string& address, const string& description,
+    string& outId, string& error)
+{
+    if (name.empty() || phone.empty() || category.empty()
+        || problem.empty() || address.empty())
+    {
+        error = "Please complete all required fields.";
+        return false;
+    }
+
+    if (category != "Plumbing" && category != "Electrical" && category != "Furniture")
+    {
+        error = "Please choose Plumbing, Electrical or Furniture.";
+        return false;
+    }
+
+    outId = "REQ" + to_string(nextId++);
+    requests.emplace_back(
+        outId, name, phone, category,
+        problem, address, description
+    );
+    saveToFile();
+    return true;
+}
+
+bool RequestManager::setStatus(
+    const string& id, const string& status, string& error)
+{
+    if (status != "Pending" && status != "Assigned" && status != "Completed")
+    {
+        error = "Please choose Pending, Assigned or Completed.";
+        return false;
+    }
+
+    for (auto& request : requests)
+    {
+        if (request.getRequestId() == id)
+        {
+            request.setStatus(status);
+            saveToFile();
+            return true;
+        }
+    }
+
+    error = "That repair request could not be found.";
+    return false;
+}
+
+bool RequestManager::assignTechnicianToRequest(
+    const string& requestId, const string& technicianId, string& error)
+{
+    if (technicianId.empty())
+    {
+        error = "Choose a technician to assign.";
+        return false;
+    }
+
+    for (auto& request : requests)
+    {
+        if (request.getRequestId() == requestId)
+        {
+            request.setTechnicianId(technicianId);
+            request.setStatus("Assigned");
+            saveToFile();
+            return true;
+        }
+    }
+
+    error = "That repair request could not be found.";
+    return false;
+}
+
+void RequestManager::updateCustomerIdentity(
+    const string& oldPhone, const string& newName, const string& newPhone)
+{
+    bool changed = false;
+
+    for (auto& request : requests)
+    {
+        if (request.getPhone() == oldPhone)
+        {
+            request.setCustomerName(newName);
+            request.setPhone(newPhone);
+            changed = true;
+        }
+    }
+
+    if (changed)
+        saveToFile();
+}

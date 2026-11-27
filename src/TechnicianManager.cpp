@@ -2,7 +2,18 @@
 #include "TechnicianManager.h"
 #include <iostream>
 #include <fstream>
+#include <cctype>
 using namespace std;
+
+namespace
+{
+    string lowerCopy(string value)
+    {
+        for (char& ch : value)
+            ch = (char)tolower((unsigned char)ch);
+        return value;
+    }
+}
 
 TechnicianManager::TechnicianManager() {
     loadFromFile();
@@ -55,6 +66,37 @@ void TechnicianManager::searchBySpecialization(
     if (!found) {
         cout << "\nNo technicians found for this specialization.\n";
     }
+}
+
+const vector<Technician>& TechnicianManager::getAll() const
+{
+    return technicians;
+}
+
+const Technician* TechnicianManager::findById(const string& id) const
+{
+    for (const auto& technician : technicians)
+    {
+        if (technician.getId() == id)
+            return &technician;
+    }
+
+    return nullptr;
+}
+
+vector<Technician> TechnicianManager::findBySpecialization(
+    const string& specialization) const
+{
+    vector<Technician> matches;
+    string needle = lowerCopy(specialization);
+
+    for (const auto& technician : technicians)
+    {
+        if (lowerCopy(technician.getSpecialization()) == needle)
+            matches.push_back(technician);
+    }
+
+    return matches;
 }
 
 void TechnicianManager::saveToFile() const {

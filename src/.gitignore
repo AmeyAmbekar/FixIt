@@ -1,0 +1,11 @@
+**/node_modules/
+*.exe
+*.obj
+*.pdb
+*.ilk
+.vs/
+.vscode/
+build/
+dist/
+*.log
+.env

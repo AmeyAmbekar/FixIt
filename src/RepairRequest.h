@@ -34,9 +34,12 @@ public:
     string getAddress() const;
     string getDescription() const;
     string getStatus() const;
+    string getTechnicianId() const;
 
     void setStatus(string newStatus);
     void setTechnicianId(string id);
+    void setCustomerName(string name);
+    void setPhone(string phone);
 
     void displayDetails() const;
     string toFileString() const;

@@ -40,3 +40,8 @@ void RepairManager::showHistory()
              << endl;
     }
 }
+
+const vector<Repair*>& RepairManager::getHistory() const
+{
+    return repairHistory;
+}
